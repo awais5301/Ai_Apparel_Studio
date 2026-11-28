@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "AI Apparel Studio Architecture",
+    "output": ".archify/architecture-ai-apparel-studio-20261128-145347/ai-apparel-studio.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/awais5301/Ai_Apparel_Studio.git",
+      "revision": "f2249bf688cb861bbeadc9e020f90c29958e2be2",
+      "link_mode": "local-only"
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "browser",
+      "type": "external",
+      "label": "Shopper / Admin",
+      "sublabel": "Browser UI"
+    },
+    {
+      "id": "client",
+      "type": "frontend",
+      "label": "React + Vite Client",
+      "sublabel": "Shop, Studio, Dashboards",
+      "sources": [
+        { "path": "client/src/App.tsx", "line": 54, "end_line": 164 },
+        { "path": "client/src/api.ts", "line": 1, "end_line": 173 }
+      ]
+    },
+    {
+      "id": "studio3d",
+      "type": "frontend",
+      "label": "3D & 2D Studio",
+      "sublabel": "Three.js + Fabric.js",
+      "sources": [
+        { "path": "client/src/canvas/Shirt.tsx", "line": 1, "end_line": 213 },
+        { "path": "client/src/assets/components/DesignEditor.tsx", "line": 1, "end_line": 24 }
+      ]
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "Express API Server",
+      "sublabel": "Node.js :5001",
+      "sources": [
+        { "path": "server/index.ts", "line": 14, "end_line": 48 }
+      ]
+    },
+    {
+      "id": "auth_mw",
+      "type": "security",
+      "label": "Auth & RBAC",
+      "sublabel": "JWT + Role Guards",
+      "tag": "x-auth-token",
+      "sources": [
+        { "path": "server/middleware/adminAuth.ts", "line": 4, "end_line": 34 }
+      ]
+    },
+    {
+      "id": "ai_router",
+      "type": "backend",
+      "label": "AI Synthesis Route",
+      "sublabel": "/api/ai/*",
+      "sources": [
+        { "path": "server/routes/ai.ts", "line": 7, "end_line": 148 }
+      ]
+    },
+    {
+      "id": "hf",
+      "type": "external",
+      "label": "Hugging Face SDXL",
+      "sublabel": "Primary Image Gen",
+      "sources": [
+        { "path": "server/routes/ai.ts", "line": 17, "end_line": 40 }
+      ]
+    },
+    {
+      "id": "pollinations",
+      "type": "external",
+      "label": "Pollinations AI",
+      "sublabel": "Fallback Image Gen",
+      "sources": [
+        { "path": "server/routes/ai.ts", "line": 45, "end_line": 68 }
+      ]
+    },
+    {
+      "id": "mongodb",
+      "type": "database",
+      "label": "MongoDB",
+      "sublabel": "Users, Products, Orders, Sessions",
+      "sources": [
+        { "path": "server/index.ts", "line": 59, "end_line": 112 }
+      ]
+    },
+    {
+      "id": "mockstore",
+      "type": "database",
+      "label": "In-Memory MockStore",
+      "sublabel": "Simulation Mode Fallback",
+      "sources": [
+        { "path": "server/utils/mockStore.ts", "line": 7, "end_line": 250 }
+      ]
+    },
+    {
+      "id": "email",
+      "type": "external",
+      "label": "Gmail SMTP",
+      "sublabel": "Nodemailer Alerts",
+      "sources": [
+        { "path": "server/utils/emailService.ts", "line": 9, "end_line": 103 }
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "security-group",
+      "label": "Express Backend (:5001)",
+      "wraps": ["api", "auth_mw", "ai_router"]
+    }
+  ],
+  "connections": [
+    { "id": "browser-client", "from": "browser", "to": "client", "label": "HTTPS / UI", "variant": "emphasis" },
+    { "id": "client-studio", "from": "client", "to": "studio3d", "label": "canvas & 3D state" },
+    { "id": "client-api", "from": "client", "to": "api", "label": "Axios REST", "variant": "emphasis" },
+    { "id": "api-auth", "from": "api", "to": "auth_mw", "label": "verify JWT & role", "variant": "security" },
+    { "id": "api-ai", "from": "api", "to": "ai_router", "label": "/api/ai/*" },
+    { "id": "ai-hf", "from": "ai_router", "to": "hf", "label": "primary SDXL", "variant": "dashed" },
+    { "id": "ai-poll", "from": "ai_router", "to": "pollinations", "label": "fallback", "variant": "dashed" },
+    { "id": "api-mongo", "from": "api", "to": "mongodb", "label": "Mongoose CRUD" },
+    { "id": "api-mock", "from": "api", "to": "mockstore", "label": "if DB offline", "variant": "dashed" },
+    { "id": "api-email", "from": "api", "to": "email", "label": "order/reset emails", "variant": "dashed" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Frontend (client/)",
+      "items": [
+        "React + Vite SPA with role-protected routes",
+        "Fabric.js 2D decal editor synced to Three.js garment mesh"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Backend & Persistence (server/)",
+      "items": [
+        "Express REST API (:5001) for auth, products, orders, sessions",
+        "Mongoose persistence with automatic in-memory Simulation Mode"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Auth & AI Synthesis",
+      "items": [
+        "JWT + Google OAuth with user/admin/owner/developer RBAC",
+        "Hugging Face SDXL primary with Pollinations and static fallbacks"
+      ]
+    }
+  ]
+}

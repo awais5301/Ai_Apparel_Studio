@@ -13,21 +13,9 @@ Full-stack 3D apparel customization and e-commerce platform with AI-powered text
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    Client["Client (React + Vite)"] -->|"Axios (VITE_API_URL)"| API["Express API (:5001)"]
-    Client --- Studio["3D Viewer (Three.js) + 2D Editor (Fabric.js)"]
-    API --> Auth["/api/auth"]
-    API --> Products["/api/products"]
-    API --> Orders["/api/orders"]
-    API --> AI["/api/ai"]
-    API --> Sessions["/api/sessions"]
-    API --> Contact["/api/contact"]
-    API --> DB[(MongoDB)]
-    API -.->|"Fallback if DB offline"| Mock["In-Memory mockStore"]
-    AI -->|"Primary"| HF["Hugging Face SDXL"]
-    AI -->|"Fallback"| Pollinations["Pollinations AI"]
-```
+![AI Apparel Studio Architecture](./docs/architecture.svg)
+
+*Full-stack flow: React + Vite client (`client/`) with Three.js + Fabric.js studio talking over Axios (`x-auth-token`) to the Express API (`server/`, `:5001`), backed by MongoDB with automatic in-memory `MockStore` Simulation Mode fallback and Hugging Face SDXL / Pollinations AI synthesis.*
 
 ## Key Features
 

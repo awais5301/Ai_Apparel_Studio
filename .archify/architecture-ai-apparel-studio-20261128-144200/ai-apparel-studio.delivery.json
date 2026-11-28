@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "74ea3b5c-fb18-445d-9450-dc2105ac402f",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "C:\\Users\\Awais Ahmad\\Desktop\\System Projects\\Ai_Apparel_Studio\\.archify\\architecture-ai-apparel-studio-20261128-144200\\candidate.json",
+  "output": "C:\\Users\\Awais Ahmad\\Desktop\\System Projects\\Ai_Apparel_Studio\\.archify\\architecture-ai-apparel-studio-20261128-144200\\ai-apparel-studio.html",
+  "specification": {
+    "sha256": "8b56705aa41efc34aa627591e81d3405dc988fe2d45c64a2ccee0cafd426b7c3",
+    "bytes": 7617
+  },
+  "artifact": {
+    "sha256": "1f28f8f375e5c8fc6f9ef5532a55e3156787eacc0021cdf7cde5df7c7ad014c4",
+    "bytes": 980103
+  }
+}

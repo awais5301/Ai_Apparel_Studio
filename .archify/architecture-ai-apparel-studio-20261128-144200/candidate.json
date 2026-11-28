@@ -1,0 +1,234 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "AI Apparel Studio",
+    "subtitle": "Full-Stack 3D Apparel Design & E-Commerce Platform",
+    "output": ".archify/architecture-ai-apparel-studio-20261128-144200/ai-apparel-studio.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "repository": {
+      "url": "https://github.com/awais5301/Ai_Apparel_Studio",
+      "revision": "f2249bf688cb861bbeadc9e020f90c29958e2be2"
+    }
+  },
+  "layout": { "mode": "auto" },
+  "components": [
+    {
+      "id": "user",
+      "type": "external",
+      "label": "User / Shopper",
+      "sublabel": "Browser · Mobile",
+      "icon": "person",
+      "sources": [{ "path": "client/src/App.tsx" }]
+    },
+    {
+      "id": "admin",
+      "type": "external",
+      "label": "Admin / Owner",
+      "sublabel": "Role-based access",
+      "icon": "person",
+      "sources": [{ "path": "client/src/pages/AdminDashboard.tsx" }]
+    },
+    {
+      "id": "react_app",
+      "type": "frontend",
+      "label": "React 19 SPA",
+      "sublabel": "Vite 7 · Tailwind CSS v4",
+      "tag": "client/",
+      "sources": [{ "path": "client/src/App.tsx" }]
+    },
+    {
+      "id": "pages_shop",
+      "type": "frontend",
+      "label": "Shop Pages",
+      "sublabel": "Products · Cart · Checkout",
+      "sources": [{ "path": "client/src/pages/Products.tsx" }]
+    },
+    {
+      "id": "pages_admin",
+      "type": "frontend",
+      "label": "Admin Dashboard",
+      "sublabel": "Orders · Products · Users",
+      "sources": [{ "path": "client/src/pages/AdminDashboard.tsx" }]
+    },
+    {
+      "id": "ai_studio",
+      "type": "frontend",
+      "label": "AI Design Studio",
+      "sublabel": "3D (Three.js) · 2D (Fabric.js) · Chatbot",
+      "tag": "Protected",
+      "sources": [{ "path": "client/src/assets/components/AIStudio.tsx" }, { "path": "client/src/canvas/Shirt.tsx" }]
+    },
+    {
+      "id": "api_client",
+      "type": "frontend",
+      "label": "Axios API Client",
+      "sublabel": "VITE_API_URL · x-auth-token",
+      "sources": [{ "path": "client/src/api.ts" }]
+    },
+    {
+      "id": "express_server",
+      "type": "backend",
+      "label": "Express 5 API",
+      "sublabel": "Node.js · PORT 5001",
+      "tag": "server/",
+      "sources": [{ "path": "server/index.ts" }]
+    },
+    {
+      "id": "auth_mw",
+      "type": "security",
+      "label": "Auth Middleware",
+      "sublabel": "JWT · RBAC",
+      "sources": [{ "path": "server/middleware/adminAuth.ts" }]
+    },
+    {
+      "id": "routes_core",
+      "type": "backend",
+      "label": "API Routes",
+      "sublabel": "auth · products · orders · sessions",
+      "sources": [{ "path": "server/routes/auth.ts" }, { "path": "server/routes/orders.ts" }]
+    },
+    {
+      "id": "route_ai",
+      "type": "backend",
+      "label": "AI Route",
+      "sublabel": "/api/ai · generate · suggest",
+      "sources": [{ "path": "server/routes/ai.ts" }]
+    },
+    {
+      "id": "email_svc",
+      "type": "backend",
+      "label": "Email Service",
+      "sublabel": "Nodemailer · Gmail",
+      "sources": [{ "path": "server/utils/emailService.ts" }]
+    },
+    {
+      "id": "mock_store",
+      "type": "backend",
+      "label": "Mock Store",
+      "sublabel": "In-memory · Simulation Mode",
+      "sources": [{ "path": "server/utils/mockStore.ts" }]
+    },
+    {
+      "id": "mongodb",
+      "type": "database",
+      "label": "MongoDB Atlas",
+      "sublabel": "Mongoose 9 · User · Product · Order",
+      "sources": [{ "path": "server/models/user.ts" }, { "path": "server/models/Product.ts" }, { "path": "server/models/Order.ts" }]
+    },
+    {
+      "id": "hf_ai",
+      "type": "cloud",
+      "label": "Hugging Face SDXL",
+      "sublabel": "Primary AI image gen",
+      "icon": "external",
+      "sources": [{ "path": "server/routes/ai.ts" }]
+    },
+    {
+      "id": "pollinations",
+      "type": "cloud",
+      "label": "Pollinations AI",
+      "sublabel": "Fallback image gen",
+      "icon": "external",
+      "sources": [{ "path": "server/routes/ai.ts" }]
+    },
+    {
+      "id": "google_oauth",
+      "type": "security",
+      "label": "Google OAuth",
+      "sublabel": "google-auth-library",
+      "sources": [{ "path": "server/routes/auth.ts" }]
+    },
+    {
+      "id": "vercel",
+      "type": "cloud",
+      "label": "Vercel",
+      "sublabel": "React SPA · CDN",
+      "icon": "cloud",
+      "sources": [{ "path": "README_DEPLOY.md" }]
+    },
+    {
+      "id": "render",
+      "type": "cloud",
+      "label": "Render.com",
+      "sublabel": "Express API host",
+      "icon": "cloud",
+      "sources": [{ "path": "README_DEPLOY.md" }]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Client — Vite + React 19",
+      "wraps": ["react_app", "pages_shop", "pages_admin", "ai_studio", "api_client"]
+    },
+    {
+      "kind": "region",
+      "label": "Server — Express 5 / Node.js",
+      "wraps": ["express_server", "auth_mw", "routes_core", "route_ai", "email_svc", "mock_store"]
+    },
+    {
+      "kind": "region",
+      "label": "Deployment",
+      "wraps": ["vercel", "render"]
+    }
+  ],
+  "connections": [
+    { "from": "user", "to": "react_app", "label": "HTTPS" },
+    { "from": "admin", "to": "react_app", "label": "HTTPS" },
+    { "from": "react_app", "to": "pages_shop" },
+    { "from": "react_app", "to": "pages_admin" },
+    { "from": "react_app", "to": "ai_studio", "label": "ProtectedRoute" },
+    { "from": "api_client", "to": "express_server", "label": "Axios REST", "variant": "emphasis" },
+    { "from": "express_server", "to": "auth_mw", "label": "middleware" },
+    { "from": "auth_mw", "to": "routes_core" },
+    { "from": "auth_mw", "to": "route_ai" },
+    { "from": "routes_core", "to": "google_oauth", "label": "OAuth verify", "variant": "security" },
+    { "from": "routes_core", "to": "email_svc", "label": "emails" },
+    { "from": "routes_core", "to": "mongodb", "label": "CRUD" },
+    { "from": "express_server", "to": "mock_store", "label": "Simulation fallback", "variant": "dashed" },
+    { "from": "route_ai", "to": "hf_ai", "label": "generate (primary)", "variant": "emphasis" },
+    { "from": "route_ai", "to": "pollinations", "label": "fallback", "variant": "dashed" },
+    { "from": "vercel", "to": "react_app", "label": "hosts" },
+    { "from": "render", "to": "express_server", "label": "hosts" }
+  ],
+  "cards": [
+    {
+      "dot": "violet",
+      "title": "AI Design Flow",
+      "items": [
+        "User enters prompt → /api/ai/generate → HuggingFace SDXL (primary)",
+        "Fallback: Pollinations AI → static placeholder pool",
+        "Texture applied to 3D Shirt (Three.js) or 2D Fabric.js canvas"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Role-Based Access Control",
+      "items": [
+        "Roles: user · admin · owner · sub-owner · developer",
+        "JWT in x-auth-token header verified by adminAuth.ts",
+        "ProtectedRoute.tsx guards /studio · /dashboard · /admin/*"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Simulation Mode",
+      "items": [
+        "global.isSimulationMode = true if MongoDB unreachable",
+        "mockStore.ts serves in-memory users, products, orders",
+        "Auto-seed on first successful DB connection"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Order Negotiation",
+      "items": [
+        "Admin proposes price → PATCH /api/orders/status/:id",
+        "User accepts / counters → PATCH /api/orders/negotiate/:id",
+        "Status: Review → Approved / Rejected → Shipped → Delivered"
+      ]
+    }
+  ]
+}
